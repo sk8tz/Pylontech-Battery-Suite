@@ -17,6 +17,18 @@ connection bar — connectivity lives in exactly one place. The app targets **.N
 Android and iOS**, using only trusted open-source libraries — **no COM interop, no Excel**; data
 exports to **CSV + JSON**.
 
+## Screenshots
+
+| Monitor dashboard | Trend overlay chart |
+|---|---|
+| ![Monitor dashboard](docs/monitor.png) | ![Overlay chart](docs/chart-overlay.png) |
+
+| Navigation (expanded / collapsed) | Dark mode | Localization (中文) |
+|---|---|---|
+| ![Navigation](docs/navigation.png) | ![Dark mode](docs/dark-mode.png) | ![Localization](docs/localization-zh.png) |
+
+> Screenshots are captured against the built-in **Demo: UP5000** emulator — no hardware required.
+
 ### Shell & navigation
 A Huskui `AppWindow` with a **top menu** (File / View / Help), a **simple left navbar**, and the
 shared connection bar. Four pages:
