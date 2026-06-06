@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PylonUpdater.Android/PylonUpdater.Android.csproj" />
+    <Project Path="src/PylonUpdater.App/PylonUpdater.App.csproj" />
+    <Project Path="src/PylonUpdater.Core/PylonUpdater.Core.csproj" />
+    <Project Path="src/PylonUpdater.Desktop/PylonUpdater.Desktop.csproj" />
+    <Project Path="src/PylonUpdater.iOS/PylonUpdater.iOS.csproj" />
+    <Project Path="src/PylonUpdater.Serial/PylonUpdater.Serial.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PylonUpdater.Core.Tests/PylonUpdater.Core.Tests.csproj" />
+  </Folder>
+</Solution>

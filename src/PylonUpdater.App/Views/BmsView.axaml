@@ -1,0 +1,149 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+             xmlns:fi="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
+             xmlns:controls="using:PylonUpdater.App.Controls"
+             xmlns:vm="using:PylonUpdater.App.ViewModels"
+             x:Class="PylonUpdater.App.Views.BmsView"
+             x:DataType="vm:BmsViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.h"><Setter Property="FontWeight" Value="{StaticResource ControlStrongFontWeight}" /><Setter Property="FontSize" Value="{StaticResource MediumFontSize}" /></Style>
+        <Style Selector="TextBlock.tl"><Setter Property="Foreground" Value="{DynamicResource ControlSecondaryForegroundBrush}" /><Setter Property="FontSize" Value="{StaticResource SmallFontSize}" /></Style>
+        <Style Selector="TextBlock.tv"><Setter Property="FontSize" Value="{StaticResource LargeFontSize}" /><Setter Property="FontWeight" Value="{StaticResource ControlStrongFontWeight}" /><Setter Property="Margin" Value="0,4,0,0" /></Style>
+        <Style Selector="husk|Card.tile">
+            <Setter Property="MinWidth" Value="150" /><Setter Property="Padding" Value="16" /><Setter Property="Margin" Value="0,0,12,12" />
+            <Setter Property="RenderTransform" Value="none" />
+            <Setter Property="Transitions"><Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" /></Transitions></Setter>
+        </Style>
+        <Style Selector="husk|Card.tile:pointerover"><Setter Property="RenderTransform" Value="scale(1.03)" /></Style>
+        <Style Selector="StackPanel.tilehead"><Setter Property="Orientation" Value="Horizontal" /><Setter Property="Spacing" Value="6" /></Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <StackPanel Spacing="12">
+            <husk:InfoBar IsVisible="{Binding ProtocolHint}" Header="{Binding L.Rs485Header}"
+                          Content="{Binding L.Rs485Body}" />
+
+            <husk:Card Padding="12">
+                <Grid ColumnDefinitions="Auto,Auto,Auto,*">
+                    <fi:SymbolIcon Grid.Column="0" Symbol="Clock" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ComboBox Grid.Column="1" Width="80" ItemsSource="{Binding Intervals}" SelectedItem="{Binding SelectedInterval}" />
+                    <Button Grid.Column="2" Margin="8,0,0,0" Classes="Primary" IsEnabled="{Binding CanPoll}" Command="{Binding ToggleCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <fi:SymbolIcon Symbol="Power" />
+                            <Panel>
+                                <TextBlock Text="{Binding L.ReadBms}" IsVisible="{Binding !IsPolling}" />
+                                <TextBlock Text="{Binding L.Stop}" IsVisible="{Binding IsPolling}" />
+                            </Panel>
+                        </StackPanel>
+                    </Button>
+                    <TextBlock Grid.Column="3" Classes="tl" VerticalAlignment="Center" Margin="12,0,0,0" Text="{Binding Status}" />
+                </Grid>
+            </husk:Card>
+
+            <WrapPanel>
+                <husk:Card Classes="tile" Background="{StaticResource SocTint}"><StackPanel><StackPanel Classes="tilehead"><fi:SymbolIcon Symbol="BatteryCharge" Foreground="{Binding SocBrush}" /><TextBlock Classes="tl" Text="{Binding L.TileSoc}" /></StackPanel><TextBlock Classes="tv" Foreground="{Binding SocBrush}" Text="{Binding SocText}" /></StackPanel></husk:Card>
+                <husk:Card Classes="tile" Background="{StaticResource VoltageTint}"><StackPanel><StackPanel Classes="tilehead"><fi:SymbolIcon Symbol="DataHistogram" Foreground="{StaticResource VoltageBrush}" /><TextBlock Classes="tl" Text="{Binding L.TileVoltage}" /></StackPanel><TextBlock Classes="tv" Foreground="{StaticResource VoltageBrush}" Text="{Binding VoltageText}" /></StackPanel></husk:Card>
+                <husk:Card Classes="tile" Background="{StaticResource CurrentTint}"><StackPanel><StackPanel Classes="tilehead"><fi:SymbolIcon Symbol="ArrowSort" Foreground="{Binding CurrentBrush}" /><TextBlock Classes="tl" Text="{Binding L.TileCurrent}" /></StackPanel><TextBlock Classes="tv" Foreground="{Binding CurrentBrush}" Text="{Binding CurrentText}" /></StackPanel></husk:Card>
+                <husk:Card Classes="tile" Background="{StaticResource PowerTint}"><StackPanel><StackPanel Classes="tilehead"><fi:SymbolIcon Symbol="Power" Foreground="{Binding PowerBrush}" /><TextBlock Classes="tl" Text="{Binding L.TilePower}" /></StackPanel><TextBlock Classes="tv" Foreground="{Binding PowerBrush}" Text="{Binding PowerText}" /></StackPanel></husk:Card>
+                <husk:Card Classes="tile" Background="{StaticResource CyclesTint}"><StackPanel><StackPanel Classes="tilehead"><fi:SymbolIcon Symbol="ArrowClockwise" Foreground="{StaticResource CyclesBrush}" /><TextBlock Classes="tl" Text="{Binding L.TileCycles}" /></StackPanel><TextBlock Classes="tv" Foreground="{StaticResource CyclesBrush}" Text="{Binding CyclesText}" /></StackPanel></husk:Card>
+                <husk:Card Classes="tile" Background="{StaticResource CapacityTint}"><StackPanel><StackPanel Classes="tilehead"><fi:SymbolIcon Symbol="Save" Foreground="{StaticResource CapacityBrush}" /><TextBlock Classes="tl" Text="{Binding L.TileCapacity}" /></StackPanel><TextBlock Classes="tv" Foreground="{StaticResource CapacityBrush}" Text="{Binding CapacityText}" /></StackPanel></husk:Card>
+                <husk:Card Classes="tile" Background="{StaticResource CellTint}"><StackPanel><StackPanel Classes="tilehead"><fi:SymbolIcon Symbol="Sparkle" Foreground="{StaticResource CellBrush}" /><TextBlock Classes="tl" Text="{Binding L.TileCellDelta}" /></StackPanel><TextBlock Classes="tv" Foreground="{StaticResource CellBrush}" Text="{Binding DeltaText}" /></StackPanel></husk:Card>
+            </WrapPanel>
+
+            <!-- Trend: chart or table of the BMS time-series -->
+            <husk:Card Padding="16">
+                <StackPanel>
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <fi:SymbolIcon Symbol="DataHistogram" Foreground="{StaticResource VoltageBrush}" />
+                            <TextBlock Classes="h" Text="{Binding L.Trend}" />
+                        </StackPanel>
+                        <ComboBox Grid.Column="1" Width="140" VerticalAlignment="Center"
+                                  ItemsSource="{Binding ChartMetrics}" SelectedItem="{Binding SelectedMetric}" />
+                        <ToggleSwitch Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center"
+                                      IsChecked="{Binding ShowChart}"
+                                      OnContent="{Binding L.ViewChart}" OffContent="{Binding L.ViewTable}" />
+                    </Grid>
+
+                    <controls:SparklineChart Height="200" Margin="0,8,0,0"
+                                             IsVisible="{Binding ShowChart}"
+                                             Series="{Binding ChartData}"
+                                             Timestamps="{Binding ChartTimes}" />
+
+                    <StackPanel IsVisible="{Binding !ShowChart}" Margin="0,8,0,0">
+                        <Grid ColumnDefinitions="100,70,80,80,80,80">
+                            <TextBlock Grid.Column="0" Classes="tl" Text="{Binding L.ColTime}" />
+                            <TextBlock Grid.Column="1" Classes="tl" Text="{Binding L.ColSoc}" />
+                            <TextBlock Grid.Column="2" Classes="tl" Text="{Binding L.TileVoltage}" />
+                            <TextBlock Grid.Column="3" Classes="tl" Text="{Binding L.TileCurrent}" />
+                            <TextBlock Grid.Column="4" Classes="tl" Text="{Binding L.TilePower}" />
+                            <TextBlock Grid.Column="5" Classes="tl" Text="{Binding L.TileCellDelta}" />
+                        </Grid>
+                        <husk:Divider />
+                        <ScrollViewer MaxHeight="200">
+                            <ItemsControl ItemsSource="{Binding History}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:BmsSample">
+                                        <Grid ColumnDefinitions="100,70,80,80,80,80" Margin="0,2">
+                                            <TextBlock Grid.Column="0" Text="{Binding Time, StringFormat='{}{0:HH:mm:ss}'}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Soc, StringFormat='{}{0:F0}%'}" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Voltage, StringFormat='{}{0:F2}V'}" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Current, StringFormat='{}{0:F1}A'}" />
+                                            <TextBlock Grid.Column="4" Text="{Binding Power, StringFormat='{}{0:F0}W'}" />
+                                            <TextBlock Grid.Column="5" Text="{Binding CellDelta, StringFormat='{}{0:F0}mV'}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </StackPanel>
+                </StackPanel>
+            </husk:Card>
+
+            <husk:Card Padding="16">
+                <StackPanel Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <fi:SymbolIcon Symbol="Info" />
+                        <TextBlock Classes="h" Text="{Binding L.LimitsMgmt}" />
+                    </StackPanel>
+                    <TextBlock Classes="tl" Text="{Binding LimitsText}" TextWrapping="Wrap" />
+                    <TextBlock Classes="tl" Text="{Binding MgmtText}" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                        <husk:Tag Content="{Binding L.TagCharge}" IsVisible="{Binding ChargeEnable}" />
+                        <husk:Tag Content="{Binding L.TagDischarge}" IsVisible="{Binding DischargeEnable}" />
+                    </StackPanel>
+                </StackPanel>
+            </husk:Card>
+
+            <husk:Card Padding="16">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,0,8">
+                        <fi:SymbolIcon Symbol="Grid" />
+                        <TextBlock Classes="h" Text="{Binding L.Cells}" />
+                    </StackPanel>
+                    <Grid ColumnDefinitions="60,*,*,80" Margin="0,0,0,4">
+                        <TextBlock Grid.Column="0" Classes="tl" Text="{Binding L.ColCell}" />
+                        <TextBlock Grid.Column="1" Classes="tl" Text="{Binding L.TileVoltage}" />
+                        <TextBlock Grid.Column="2" Classes="tl" Text="{Binding L.ColTempShort}" />
+                        <TextBlock Grid.Column="3" Classes="tl" Text="" />
+                    </Grid>
+                    <husk:Divider />
+                    <ItemsControl ItemsSource="{Binding Cells}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CellRow">
+                                <Grid ColumnDefinitions="60,*,*,80" Margin="0,4">
+                                    <TextBlock Grid.Column="0" Text="{Binding Index}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Voltage}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Temperature}" />
+                                    <husk:Tag Grid.Column="3" Content="{Binding Marker}" IsVisible="{Binding Marker, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </husk:Card>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Vibrant per-metric palette (mobile dashboard style). Each metric has a strong brush
+         (for the value + icon) and an ~10% tint (for the card background). -->
+
+    <SolidColorBrush x:Key="SocBrush"       Color="#16A34A" />
+    <SolidColorBrush x:Key="SocTint"        Color="#1A16A34A" />
+    <SolidColorBrush x:Key="PowerBrush"     Color="#7C3AED" />
+    <SolidColorBrush x:Key="PowerTint"      Color="#1A7C3AED" />
+    <SolidColorBrush x:Key="CurrentBrush"   Color="#0891B2" />
+    <SolidColorBrush x:Key="CurrentTint"    Color="#1A0891B2" />
+    <SolidColorBrush x:Key="VoltageBrush"   Color="#2563EB" />
+    <SolidColorBrush x:Key="VoltageTint"    Color="#1A2563EB" />
+    <SolidColorBrush x:Key="TempBrush"      Color="#EA580C" />
+    <SolidColorBrush x:Key="TempTint"       Color="#1AEA580C" />
+    <SolidColorBrush x:Key="PacksBrush"     Color="#0D9488" />
+    <SolidColorBrush x:Key="PacksTint"      Color="#1A0D9488" />
+    <SolidColorBrush x:Key="HealthBrush"    Color="#16A34A" />
+    <SolidColorBrush x:Key="HealthTint"     Color="#1A16A34A" />
+    <SolidColorBrush x:Key="CellBrush"      Color="#DB2777" />
+    <SolidColorBrush x:Key="CellTint"       Color="#1ADB2777" />
+    <SolidColorBrush x:Key="CyclesBrush"    Color="#CA8A04" />
+    <SolidColorBrush x:Key="CyclesTint"     Color="#1ACA8A04" />
+    <SolidColorBrush x:Key="CapacityBrush"  Color="#4F46E5" />
+    <SolidColorBrush x:Key="CapacityTint"   Color="#1A4F46E5" />
+    <SolidColorBrush x:Key="StateBrush"     Color="#0EA5E9" />
+    <SolidColorBrush x:Key="StateTint"      Color="#1A0EA5E9" />
+
+    <!-- semantic status -->
+    <SolidColorBrush x:Key="OkBrush"        Color="#16A34A" />
+    <SolidColorBrush x:Key="WarnBrush"      Color="#D97706" />
+    <SolidColorBrush x:Key="DangerBrush"    Color="#DC2626" />
+
+</ResourceDictionary>

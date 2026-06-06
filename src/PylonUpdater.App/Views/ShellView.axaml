@@ -1,0 +1,176 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+             xmlns:fi="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
+             xmlns:vm="using:PylonUpdater.App.ViewModels"
+             x:Class="PylonUpdater.App.Views.ShellView"
+             x:DataType="vm:ShellViewModel">
+
+    <Design.DataContext>
+        <vm:ShellViewModel />
+    </Design.DataContext>
+
+    <UserControl.Styles>
+        <!-- WinUI-style NavigationView items: rounded hover/selected + accent selection pill -->
+        <Style Selector="ListBox.nav">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+        <Style Selector="ListBox.nav ListBoxItem">
+            <Setter Property="Margin" Value="4,2" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Panel>
+                        <Border Name="Bg" Background="Transparent" CornerRadius="6">
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              Margin="13,9" VerticalAlignment="Center" />
+                        </Border>
+                        <Border Name="Pill" Width="3" Height="18" CornerRadius="2"
+                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="2,0,0,0"
+                                Background="{DynamicResource ControlAccentBackgroundBrush}" Opacity="0">
+                            <Border.Transitions>
+                                <Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.15" /></Transitions>
+                            </Border.Transitions>
+                        </Border>
+                    </Panel>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="ListBox.nav ListBoxItem:pointerover /template/ Border#Bg">
+            <Setter Property="Background" Value="{DynamicResource ControlTranslucentHalfBackgroundBrush}" />
+        </Style>
+        <Style Selector="ListBox.nav ListBoxItem:selected /template/ Border#Bg">
+            <Setter Property="Background" Value="{DynamicResource ControlTranslucentFullBackgroundBrush}" />
+        </Style>
+        <Style Selector="ListBox.nav ListBoxItem:selected /template/ Border#Pill">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel>
+
+        <!-- shared connection bar -->
+        <husk:Card DockPanel.Dock="Top" Margin="12,12,12,0" Padding="12">
+            <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto,Auto">
+                <fi:SymbolIcon Grid.Column="0" Symbol="UsbStick" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox Grid.Column="1" Width="150" VerticalAlignment="Center"
+                          ItemsSource="{Binding Ports}" SelectedItem="{Binding SelectedPort}" />
+                <ComboBox Grid.Column="2" Width="100" Margin="8,0,0,0" VerticalAlignment="Center"
+                          ItemsSource="{Binding BaudRates}" SelectedItem="{Binding SelectedBaud}" />
+                <ComboBox Grid.Column="3" Width="110" Margin="8,0,0,0" VerticalAlignment="Center"
+                          ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}"
+                          ToolTip.Tip="Link mode: Console (firmware + pwr/bat) or Protocol (RS485 BMS)" />
+                <Button Grid.Column="4" Margin="8,0,0,0" Command="{Binding RefreshPortsCommand}"
+                        ToolTip.Tip="Refresh ports">
+                    <fi:SymbolIcon Symbol="ArrowSync" />
+                </Button>
+                <Button Grid.Column="5" Margin="8,0,0,0" Classes="Primary"
+                        Command="{Binding ToggleConnectCommand}"
+                        IsEnabled="{Binding IsSupported}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <fi:SymbolIcon Symbol="Power" />
+                        <Panel>
+                            <TextBlock Text="{Binding L.Connect}" IsVisible="{Binding !IsConnected}" />
+                            <TextBlock Text="{Binding L.Disconnect}" IsVisible="{Binding IsConnected}" />
+                        </Panel>
+                    </StackPanel>
+                </Button>
+                <husk:Tag Grid.Column="7" VerticalAlignment="Center" Content="{Binding ConnectionStatus}" />
+                <ComboBox Grid.Column="8" Width="80" Margin="8,0,0,0" VerticalAlignment="Center"
+                          ItemsSource="{Binding LanguageOptions}" SelectedItem="{Binding SelectedLanguage}" />
+            </Grid>
+        </husk:Card>
+
+        <!-- bottom status / icon toolbar (layout cue from the reference) -->
+        <Border DockPanel.Dock="Bottom" Padding="12,6"
+                Background="{DynamicResource ControlTranslucentFullBackgroundBrush}"
+                BorderBrush="{DynamicResource ControlBorderBrush}" BorderThickness="0,1,0,0">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <fi:SymbolIcon Symbol="Power" FontSize="{StaticResource SmallFontSize}" />
+                    <TextBlock Classes="lbl" VerticalAlignment="Center" Text="{Binding ConnectionStatus}" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
+                           Margin="0,0,8,0" FontSize="{StaticResource SmallFontSize}"
+                           Foreground="{DynamicResource ControlSecondaryForegroundBrush}" Text="Pylontech Battery Suite" />
+                <Button Grid.Column="2" Classes="Small" Theme="{StaticResource GhostButtonTheme}"
+                        Command="{Binding RefreshPortsCommand}" ToolTip.Tip="Refresh ports">
+                    <fi:SymbolIcon Symbol="ArrowClockwise" />
+                </Button>
+                <Button Grid.Column="3" Classes="Small" Theme="{StaticResource GhostButtonTheme}"
+                        Command="{Binding OpenLogsCommand}" ToolTip.Tip="Open logs folder">
+                    <fi:SymbolIcon Symbol="Folder" />
+                </Button>
+                <Button Grid.Column="4" Classes="Small" Theme="{StaticResource GhostButtonTheme}"
+                        Command="{Binding ToggleThemeCommand}" ToolTip.Tip="Toggle light / dark">
+                    <fi:SymbolIcon Symbol="WeatherMoon" />
+                </Button>
+                <Button Grid.Column="5" Classes="Small" Theme="{StaticResource GhostButtonTheme}"
+                        Command="{Binding AboutCommand}" ToolTip.Tip="About">
+                    <fi:SymbolIcon Symbol="Info" />
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- left navbar + content -->
+        <Grid ColumnDefinitions="Auto,*" Margin="12">
+            <Border Grid.Column="0" Margin="0,0,12,0"
+                    Width="{Binding NavWidth}"
+                    Background="{DynamicResource LayerBackgroundBrush}"
+                    BorderBrush="{DynamicResource ControlBorderBrush}"
+                    BorderThickness="1" CornerRadius="8">
+                <Border.Transitions>
+                    <Transitions><DoubleTransition Property="Width" Duration="0:0:0.18" /></Transitions>
+                </Border.Transitions>
+                <DockPanel>
+                    <!-- hamburger -->
+                    <Button DockPanel.Dock="Top" Margin="6,6,6,2" Width="40" Height="36"
+                            HorizontalAlignment="Left" Theme="{StaticResource GhostButtonTheme}"
+                            Command="{Binding ToggleNavCommand}" ToolTip.Tip="Collapse / expand">
+                        <fi:SymbolIcon Symbol="Navigation" />
+                    </Button>
+                    <ListBox Classes="nav" SelectedIndex="{Binding SelectedNavIndex}" Background="Transparent">
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <fi:SymbolIcon Symbol="ArrowSync" Foreground="{StaticResource VoltageBrush}" />
+                                <TextBlock Text="{Binding L.NavUpdate}" VerticalAlignment="Center" IsVisible="{Binding NavExpanded}" />
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <fi:SymbolIcon Symbol="BatteryCharge" Foreground="{StaticResource SocBrush}" />
+                                <TextBlock Text="{Binding L.NavMonitor}" VerticalAlignment="Center" IsVisible="{Binding NavExpanded}" />
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <fi:SymbolIcon Symbol="Grid" Foreground="{StaticResource CellBrush}" />
+                                <TextBlock Text="{Binding L.NavCells}" VerticalAlignment="Center" IsVisible="{Binding NavExpanded}" />
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <fi:SymbolIcon Symbol="Code" Foreground="{StaticResource StateBrush}" />
+                                <TextBlock Text="{Binding L.NavConsole}" VerticalAlignment="Center" IsVisible="{Binding NavExpanded}" />
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <fi:SymbolIcon Symbol="Server" Foreground="{StaticResource PowerBrush}" />
+                                <TextBlock Text="{Binding L.NavBms}" VerticalAlignment="Center" IsVisible="{Binding NavExpanded}" />
+                            </StackPanel>
+                        </ListBoxItem>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <TransitioningContentControl Grid.Column="1" Content="{Binding CurrentPage}">
+                <TransitioningContentControl.PageTransition>
+                    <CrossFade Duration="0:0:0.22" />
+                </TransitioningContentControl.PageTransition>
+            </TransitioningContentControl>
+        </Grid>
+    </DockPanel>
+</UserControl>

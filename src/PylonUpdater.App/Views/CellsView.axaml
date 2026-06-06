@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+             xmlns:fi="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
+             xmlns:vm="using:PylonUpdater.App.ViewModels"
+             x:Class="PylonUpdater.App.Views.CellsView"
+             x:DataType="vm:CellsViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.h">
+            <Setter Property="FontWeight" Value="{StaticResource ControlStrongFontWeight}" />
+            <Setter Property="FontSize" Value="{StaticResource MediumFontSize}" />
+        </Style>
+        <Style Selector="TextBlock.tl">
+            <Setter Property="Foreground" Value="{DynamicResource ControlSecondaryForegroundBrush}" />
+            <Setter Property="FontSize" Value="{StaticResource SmallFontSize}" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <StackPanel Spacing="12">
+            <husk:Card Padding="12">
+                <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto">
+                    <TextBlock Grid.Column="0" Classes="tl" Text="{Binding L.Pack}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ComboBox Grid.Column="1" Width="80" ItemsSource="{Binding PackOptions}" SelectedItem="{Binding SelectedPack}" />
+                    <Button Grid.Column="2" Margin="8,0,0,0" Classes="Primary"
+                            IsEnabled="{Binding CanFetch}" Command="{Binding FetchCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <fi:SymbolIcon Symbol="ArrowClockwise" />
+                            <TextBlock Text="{Binding L.ReadPack}" />
+                        </StackPanel>
+                    </Button>
+                    <TextBlock Grid.Column="3" Classes="tl" VerticalAlignment="Center" Margin="12,0,0,0" Text="{Binding Summary}" />
+                    <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <husk:Tag Content="{Binding DeltaText}" ToolTip.Tip="Cell imbalance (max − min)" />
+                        <husk:Tag Content="{Binding SohText}" ToolTip.Tip="State of health (soh)" />
+                        <husk:Tag Content="{Binding CyclesText}" ToolTip.Tip="SOH counter (soh)" />
+                    </StackPanel>
+                </Grid>
+            </husk:Card>
+
+            <husk:Card Padding="16" IsVisible="{Binding HasData}">
+                <StackPanel>
+                    <TextBlock Classes="h" Text="{Binding L.Cells}" Margin="0,0,0,8" />
+                    <Grid ColumnDefinitions="60,*,*,*,80,*" Margin="0,0,0,4">
+                        <TextBlock Grid.Column="0" Classes="tl" Text="{Binding L.ColCell}" />
+                        <TextBlock Grid.Column="1" Classes="tl" Text="{Binding L.ColVoltage}" />
+                        <TextBlock Grid.Column="2" Classes="tl" Text="{Binding L.ColTempShort}" />
+                        <TextBlock Grid.Column="3" Classes="tl" Text="{Binding L.ColCapacity}" />
+                        <TextBlock Grid.Column="4" Classes="tl" Text="" />
+                        <TextBlock Grid.Column="5" Classes="tl" Text="{Binding L.ColHealth}" />
+                    </Grid>
+                    <husk:Divider />
+                    <ItemsControl ItemsSource="{Binding Cells}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CellRow">
+                                <Grid ColumnDefinitions="60,*,*,*,80,*" Margin="0,4">
+                                    <TextBlock Grid.Column="0" Text="{Binding Index}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Voltage}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Temperature}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Capacity}" />
+                                    <husk:Tag Grid.Column="4" Content="{Binding Marker}" IsVisible="{Binding Marker, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                    <TextBlock Grid.Column="5" Text="{Binding Health}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </husk:Card>
+
+            <husk:InfoBar IsVisible="{Binding !HasData}" Header="{Binding L.NoCellHeader}"
+                          Content="{Binding L.NoCellBody}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

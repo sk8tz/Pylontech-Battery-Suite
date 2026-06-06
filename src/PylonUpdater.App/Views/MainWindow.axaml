@@ -1,0 +1,13 @@
+<husk:AppWindow xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+                xmlns:views="using:PylonUpdater.App.Views"
+                xmlns:vm="using:PylonUpdater.App.ViewModels"
+                x:Class="PylonUpdater.App.Views.MainWindow"
+                x:DataType="vm:ShellViewModel"
+                Width="1080" Height="740"
+                MinWidth="900" MinHeight="600"
+                Title="{Binding TitleText}"
+                WindowStartupLocation="CenterScreen">
+    <views:ShellView />
+</husk:AppWindow>

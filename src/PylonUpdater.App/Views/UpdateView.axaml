@@ -1,0 +1,109 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+             xmlns:fi="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
+             xmlns:vm="using:PylonUpdater.App.ViewModels"
+             x:Class="PylonUpdater.App.Views.UpdateView"
+             x:DataType="vm:UpdateViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.h">
+            <Setter Property="FontWeight" Value="{StaticResource ControlStrongFontWeight}" />
+            <Setter Property="FontSize" Value="{StaticResource MediumFontSize}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="StackPanel.head">
+            <Setter Property="Orientation" Value="Horizontal" />
+            <Setter Property="Spacing" Value="8" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+        <Style Selector="TextBlock.lbl">
+            <Setter Property="Foreground" Value="{DynamicResource ControlSecondaryForegroundBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <Grid ColumnDefinitions="*,1.1*" RowDefinitions="Auto,*">
+
+            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,0" Spacing="12">
+                <husk:Card Padding="16">
+                    <StackPanel Spacing="10">
+                        <StackPanel Classes="head">
+                            <fi:SymbolIcon Symbol="Document" Foreground="{StaticResource VoltageBrush}" />
+                            <TextBlock Classes="h" Text="{Binding FirmwareHeader}" />
+                        </StackPanel>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBox Grid.Column="0" PlaceholderText="{Binding L.PhFirmware}" Text="{Binding BinPath}" />
+                            <Button Grid.Column="1" Margin="8,0,0,0" Command="{Binding BrowseCommand}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <fi:SymbolIcon Symbol="Folder" />
+                                    <TextBlock Text="{Binding BrowseText}" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+                </husk:Card>
+
+                <husk:Card Padding="16">
+                    <StackPanel Spacing="10">
+                        <StackPanel Classes="head">
+                            <fi:SymbolIcon Symbol="ArrowSync" Foreground="{StaticResource PowerBrush}" />
+                            <TextBlock Classes="h" Text="{Binding UpdateHeader}" />
+                        </StackPanel>
+                        <CheckBox Content="{Binding ClearEepromText}" IsChecked="{Binding ClearEeprom}" />
+                        <CheckBox Content="{Binding ResumeText}" IsChecked="{Binding ResumeLastUpdate}" />
+                        <Button HorizontalAlignment="Stretch" Classes="Primary"
+                                IsEnabled="{Binding CanProgram}" Command="{Binding ProgramCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <fi:SymbolIcon Symbol="Save" />
+                                <TextBlock Text="{Binding ProgramButtonText}" />
+                            </StackPanel>
+                        </Button>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <ProgressBar Grid.Column="0" Minimum="0" Maximum="100" Value="{Binding ProgressValue}" />
+                            <TextBlock Grid.Column="1" Margin="10,0,0,0" Classes="lbl" Text="{Binding ProgressText}" />
+                        </Grid>
+                        <TextBlock Classes="lbl" Text="{Binding CheckText}" />
+                    </StackPanel>
+                </husk:Card>
+            </StackPanel>
+
+            <husk:Card Grid.Row="0" Grid.Column="1" Padding="16">
+                <StackPanel Spacing="6">
+                    <StackPanel Classes="head">
+                        <fi:SymbolIcon Symbol="Info" Foreground="{StaticResource SocBrush}" />
+                        <TextBlock Classes="h" Text="{Binding DeviceInfoHeader}" />
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding DeviceFields}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DeviceField">
+                                <Grid ColumnDefinitions="150,*" Margin="0,3">
+                                    <TextBlock Grid.Column="0" Classes="lbl" Text="{Binding Label}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </husk:Card>
+
+            <husk:Card Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,12,0,0" Padding="16">
+                <StackPanel>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Classes="head">
+                            <fi:SymbolIcon Symbol="List" />
+                            <TextBlock Classes="h" Text="{Binding LogHeader}" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Classes="Small" Click="OnCopyLog" ToolTip.Tip="Copy log">
+                            <fi:SymbolIcon Symbol="Copy" />
+                        </Button>
+                    </Grid>
+                    <TextBox Text="{Binding LogText, Mode=OneWay}" IsReadOnly="True"
+                             AcceptsReturn="True" TextWrapping="Wrap" MinHeight="160"
+                             FontFamily="Cascadia Code,Consolas,monospace" />
+                </StackPanel>
+            </husk:Card>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

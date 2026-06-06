@@ -1,0 +1,194 @@
+{
+  "DefaultModel": "UP5000",
+  "Connection": {
+    "ShiftBaud": 9600,
+    "ShiftSequenceHex": "7E 32 30 30 31 34 36 38 32 43 30 30 34 38 35 32 30 46 43 43 33 0D",
+    "TryTimes": 2,
+    "NeedShift": false,
+    "NeedCmdQuit": false,
+    "QuitCommand": "cmdquit",
+    "ConnectCommands": [
+      {
+        "Command": "logout",
+        "EndFlag": "pylon",
+        "TimeoutSeconds": 5
+      },
+      {
+        "Command": "login debug",
+        "EndFlag": "pylon_debug\u003E",
+        "TimeoutSeconds": 15
+      }
+    ],
+    "SerialCommEventFlag": "pylon_debug\u003E",
+    "NameKey": "Device name",
+    "InfoCommand": "info",
+    "DeviceInfoFields": [
+      {
+        "Key": "Device address",
+        "Regex": "(?\u003C=(Device address(\\s\u002B)?:(\\s\u002B)?))[\\w./\u002B-]\u002B",
+        "Type": "int",
+        "Show": true,
+        "Label": "Address"
+      },
+      {
+        "Key": "Device name",
+        "Regex": "(?\u003C=(Device name(\\s\u002B)?:(\\s\u002B)?))[\\w./\u002B-]\u002B",
+        "Type": "string",
+        "Show": true,
+        "Label": "Device name"
+      },
+      {
+        "Key": "Board",
+        "Regex": "(?\u003C=(Board(\\s\u002B)?:(\\s\u002B)?))[0-9a-zA-Z-_\\.]\u002B",
+        "Type": "string",
+        "Show": false,
+        "Label": "Board"
+      },
+      {
+        "Key": "Barcode",
+        "Regex": "(?\u003C=(Barcode(\\s\u002B)?:(\\s\u002B)?))([a-zA-Z0-9-_]\u002B)(?=[\\s]\u002B)",
+        "Type": "string",
+        "Show": true,
+        "Label": "Barcode"
+      },
+      {
+        "Key": "soft_version",
+        "Regex": "(?\u003C=(Soft  version(\\s\u002B)?:(\\s\u002B)?))[a-zA-Z0-9./]\u002B",
+        "Type": "string",
+        "Show": true,
+        "Label": "Soft version"
+      },
+      {
+        "Key": "Build Time",
+        "Regex": "(?\u003C=(Release Date(\\s\u002B)?:(\\s\u002B)?))(\\d\u002B-\\d\u002B-\\d\u002B)",
+        "Type": "string",
+        "Show": true,
+        "Label": "Release date"
+      },
+      {
+        "Key": "Specification",
+        "Regex": "(?\u003C=(Specification(\\s\u002B)?:(\\s\u002B)?))[\\w/\u002B-]\u002B",
+        "Type": "string",
+        "Show": true,
+        "Label": "Specification"
+      },
+      {
+        "Key": "Cell Number",
+        "Regex": "(?\u003C=(Cell Number(\\s\u002B)?:(\\s\u002B)?))[\\w./\u002B-]\u002B",
+        "Type": "string",
+        "Show": true,
+        "Label": "Cell number"
+      }
+    ]
+  },
+  "Update": {
+    "Command": "updata",
+    "BaudRate": 115200,
+    "UseXmodem1K": true,
+    "ResendCount": 20,
+    "ConnectCount": 3,
+    "WaitStartUpdateTimeoutSeconds": 5,
+    "WaitFinishUpdateTimeoutSeconds": 5,
+    "WaitPacketTimeoutSeconds": 2,
+    "PacketIntervalMs": 10,
+    "UpdateStartFlag": "C\u0015\u0015\u0015",
+    "FinishFlagRegex": "Updata OK",
+    "LastErrorRegexes": [
+      "\u0015{3,}",
+      "Updata error last time",
+      "Please updata again",
+      "Update Error"
+    ],
+    "BackToSystemRegexes": [
+      "Return BMS System"
+    ],
+    "WriteBarcode": true,
+    "WriteBarcodeCommand": "tbar",
+    "WriteBarcodeFlag": "Test result:pass",
+    "ClearEEprom": false,
+    "ClearEEpromCommand": "eepe 0",
+    "ClearEEpromFlag": "Command completed successfully",
+    "ResetCommand": "trst",
+    "BinBoardInfoOffset": 1048,
+    "BinBoardInfoLength": 11,
+    "BinVersionOffset": 1024,
+    "BinVersionLength": 4,
+    "Rules": [
+      {
+        "DeviceName": "UP5000",
+        "Boards": [
+          "NF4.E2"
+        ],
+        "VersionCheck": "none",
+        "Version": -1,
+        "BinBoardInfo": "US2000C_NF4"
+      },
+      {
+        "DeviceName": "UP5000",
+        "Boards": [],
+        "VersionCheck": "none",
+        "Version": -1,
+        "BinBoardInfo": "US2000C"
+      },
+      {
+        "DeviceName": "US5000",
+        "Boards": [],
+        "VersionCheck": "none",
+        "Version": -1,
+        "BinBoardInfo": "US5000"
+      },
+      {
+        "DeviceName": "US5000",
+        "Boards": [
+          "NF4.E3"
+        ],
+        "VersionCheck": "less",
+        "Version": 512,
+        "BinBoardInfo": "E32000C_NF4"
+      },
+      {
+        "DeviceName": "US5000",
+        "Boards": [
+          "NF4.E3"
+        ],
+        "VersionCheck": "greaterEqual",
+        "Version": 512,
+        "BinBoardInfo": "US2000C_NF4"
+      },
+      {
+        "DeviceName": "US3000C",
+        "Boards": [
+          "NF4.E2"
+        ],
+        "VersionCheck": "none",
+        "Version": -1,
+        "BinBoardInfo": "US2000C_NF4"
+      },
+      {
+        "DeviceName": "US3000C",
+        "Boards": [],
+        "VersionCheck": "none",
+        "Version": -1,
+        "BinBoardInfo": "US2000C"
+      },
+      {
+        "DeviceName": "US2000C",
+        "Boards": [
+          "NF4.E2"
+        ],
+        "VersionCheck": "none",
+        "Version": -1,
+        "BinBoardInfo": "US2000C_NF4"
+      },
+      {
+        "DeviceName": "US2000C",
+        "Boards": [
+          "ST1"
+        ],
+        "VersionCheck": "none",
+        "Version": -1,
+        "BinBoardInfo": "US2000C"
+      }
+    ]
+  }
+}
